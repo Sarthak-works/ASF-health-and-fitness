@@ -102,13 +102,6 @@ export function ContactBlock() {
         >
           +971 54 381 4174
         </a>
-        {" / "}
-        <a
-          href="tel:+971542753245"
-          className="text-purple font-medium hover:underline"
-        >
-          +971 54 275 3245
-        </a>
       </p>
       <p>Business Hours: Monday–Saturday: 6AM–8PM, Sunday: Closed</p>
     </div>

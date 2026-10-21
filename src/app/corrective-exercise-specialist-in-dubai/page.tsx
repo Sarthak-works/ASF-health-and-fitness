@@ -32,7 +32,6 @@ import {
   PARTNER_GYM_AREAS,
   SITE_URL,
   VIDEO_TESTIMONIALS,
-  coachPlaceholder,
 } from "@/lib/seo-content";
 
 const PATH = "/corrective-exercise-specialist-in-dubai/";
@@ -288,12 +287,7 @@ export default function CorrectiveExerciseSpecialistPage() {
           </p>
         }
       >
-        <CoachGrid
-          coaches={[
-            coachPlaceholder("Corrective Exercise Specialist"),
-            coachPlaceholder("Corrective Exercise Specialist"),
-          ]}
-        />
+        <CoachGrid names={["Mohammed Hasnain"]} />
       </Section>
 
       <Section

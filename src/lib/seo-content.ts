@@ -6,7 +6,7 @@
    Everything that appears on more than one page lives here so a number or a
    client story only has to be updated once. */
 
-export const SITE_URL = "https://asfhealthandfitness.com";
+export const SITE_URL = "https://asfcoaching.com";
 export const BRAND = "ASF Coaching";
 
 export const WHATSAPP_NUMBER = "971543814174";
@@ -28,41 +28,6 @@ export const TRUST_STATS = [
   { value: "20+", label: "Certified specialists" },
   { value: "Dubai Sports", label: "Council approved" },
 ];
-
-/* ─── Coaches ───────────────────────────────────────────────────────────────
-   COACH PLACEHOLDERS — the coach for each SEO page is still to be assigned.
-   Replace each `coachPlaceholder(...)` call in the page files with a real
-   profile, e.g.
-
-     {
-       name: "Hoyam Ahmed",
-       role: "Senior Fitness Coach",
-       photo: "/coach-hoyam.webp",
-       certifications: ["REPs UAE Level 4", "NASM-CES"],
-       specialisation: "Posture, back pain and pre/postnatal training",
-       bio: "Two or three sentences about the coach…",
-     }
-
-   A profile whose `placeholder` flag is true renders with a dashed outline
-   and a neutral avatar so it is easy to spot before going live. */
-export type CoachProfile = {
-  name: string;
-  role: string;
-  photo?: string;
-  certifications: string[];
-  specialisation: string;
-  bio: string;
-  placeholder?: boolean;
-};
-
-export const coachPlaceholder = (role: string): CoachProfile => ({
-  name: "Coach name to be confirmed",
-  role,
-  certifications: ["Certifications to be added"],
-  specialisation: "Specialisation to be added",
-  bio: "Coach bio to be added: a short introduction covering experience, the clients this coach works with most and their coaching approach.",
-  placeholder: true,
-});
 
 /* ─── Client results ────────────────────────────────────────────────────────
    Cases already featured on the homepage hero carousel.

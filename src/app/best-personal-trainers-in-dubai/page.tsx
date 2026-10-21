@@ -22,7 +22,6 @@ import {
   CLIENT_RESULTS,
   SITE_URL,
   VIDEO_TESTIMONIALS,
-  coachPlaceholder,
 } from "@/lib/seo-content";
 
 const PATH = "/best-personal-trainers-in-dubai/";
@@ -251,16 +250,7 @@ export default function BestPersonalTrainersInDubaiPage() {
           </p>
         }
       >
-        <CoachGrid
-          coaches={[
-            coachPlaceholder("Senior Fitness Coach"),
-            coachPlaceholder("Strength Coach"),
-            coachPlaceholder("Performance Coach"),
-            coachPlaceholder("Corporate Wellness Coach"),
-            coachPlaceholder("Clinical Nutritionist"),
-            coachPlaceholder("Psychologist"),
-          ]}
-        />
+        <CoachGrid names={["Hoyam Ahmed", "Sujal"]} />
       </Section>
 
       <Section

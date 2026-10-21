@@ -32,7 +32,6 @@ const contactDetails = [
     label: "Phone",
     values: [
       { text: "+971 54 381 4174", href: "tel:+971543814174" },
-      { text: "+971 54 275 3245", href: "tel:+971542753245" },
     ],
   },
   {

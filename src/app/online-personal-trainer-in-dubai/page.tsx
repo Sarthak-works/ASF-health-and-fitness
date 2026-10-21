@@ -40,7 +40,6 @@ import {
   CLIENT_RESULTS,
   SITE_URL,
   VIDEO_TESTIMONIALS,
-  coachPlaceholder,
 } from "@/lib/seo-content";
 
 const PATH = "/online-personal-trainer-in-dubai/";
@@ -442,12 +441,7 @@ export default function OnlinePersonalTrainerDubaiPage() {
         }
         tone="gray"
       >
-        <CoachGrid
-          coaches={[
-            coachPlaceholder("Online Personal Trainer"),
-            coachPlaceholder("Online Personal Trainer"),
-          ]}
-        />
+        <CoachGrid names={["Hoyam Ahmed"]} />
       </Section>
 
       <Section

@@ -59,15 +59,24 @@ const SAMPLE: Person[] = [
   { name: "Karan V.", coach: "Dileef", s: 7, fat: 5.2, wt: 2.9, eff: 3.9, tr: 0 },
 ];
 
+const FREE_EXTRAS: [string, string][] = [
+  ["4 online group sessions with the founder", "Train live with Akshay and your cohort once a week."],
+  ["Personal nutrition plan", "Built around your goal, food habits and routine."],
+  ["Habit and program accountability", "Your coach checks in on your habits and training, so you stay on track."],
+  ["3 InBody scans", "A check-in every 15 days: start, mid-point and final scan."],
+  ["Mind Reset with Sangeeta · 20 min", "Building mental strength, emotional awareness and self-connection."],
+  ["Private ASF Reset community", "Your cohort, weekly shout-outs and live leaderboard ranking."],
+];
+
 const STEPS = [
   ["Register and get scanned", "Book your spot, then an InBody body-composition scan sets your starting weight and body fat."],
-  ["Train 3 times a week", "2 personal training sessions where you are, plus 1 online group session with your cohort. You are never doing it alone."],
-  ["Climb the leaderboard", "Your coach logs every session, and your live rank updates on this page."],
+  ["Train 3 times a week", "2 personal training sessions where you are, plus 1 online group session with founder Akshay and your cohort. You are never doing it alone."],
+  ["Climb the leaderboard", "Your coach logs every session and your 15-day InBody check-ins, and your live rank updates on this page."],
   ["Final scan, final rank", "Final InBody scan when your 4 weeks end, by 6 Feb. Results announced 10 Feb."],
 ];
 
 const DATES: { when: string; what: string; note: string; hi?: boolean }[] = [
-  { when: "NOW – 10 JAN", what: "Enrolment open", note: "Early bird AED 1,999 for the first 10 spots" },
+  { when: "NOW – 10 JAN", what: "Enrolment open", note: "Flash deal AED 1,999 for the first 10 joinees" },
   { when: "1 JAN", what: "Challenge starts", note: "Baseline InBody scans and first sessions", hi: true },
   { when: "10 JAN", what: "Last day to enrol", note: "Late joiners still get their full 4 weeks" },
   { when: "6 FEB", what: "Challenge ends", note: "Final InBody scans for everyone" },
@@ -80,6 +89,7 @@ const FAQS: [string, string][] = [
   ["How are results measured?", "On an InBody body-composition analyser at your start, mid-point and final scans, same time of day, logged by your coach. We rank % of body weight and % of body fat lost relative to your own starting point, so it is fair for every body type."],
   ["What if I miss a session?", "You can reschedule within the same week, up to 2 times. Prize eligibility needs 11 of 12 sessions."],
   ["What if fewer people sign up?", "Each cohort runs with a minimum of 15 and a maximum of 25 participants. If we do not reach 15 by 10 Jan, you can move to the next cohort or get a full refund."],
+  ["What is the Mind Reset?", "A free 20-minute session with Sangeeta on building mental strength, emotional awareness and self-connection, because a reset is not only physical."],
   ["Will I train alone?", "No. You join a private ASF Reset community group with everyone in your cohort, train together in the weekly online group session, and get shout-outs on the leaderboard every week."],
   ["Is my weight shown publicly?", "No. The leaderboard shows only your nickname, coach, sessions, % lost and score. Never your actual weight."],
   ["How does the 20% cashback work?", "Everyone outside the top 3 who completes the challenge gets a 20% cashback voucher. Use it on your next 4 weeks (AED 1,999 instead of AED 2,500), or redeem it on the 12-week program and get 2, 4 or 6 weeks free."],
@@ -314,8 +324,8 @@ export default function ResetChallenge() {
               </span>
             </h1>
             <p className="m-0 max-w-[520px] text-[17px] leading-[1.6] text-[#EDE6F5] md:text-[19px]">
-              12 coached sessions. One live leaderboard. Finish in the top 3 and win up to{" "}
-              <strong className="text-[#F1FF03]">110% of your fee back</strong>. Everyone else who finishes gets 20% cashback.
+              Buy 8 PT sessions, get the rest of the reset free. Finish in the top 3 and win up to{" "}
+              <strong className="text-[#F1FF03]">110% of your fee back*</strong>. Everyone else who finishes gets 20% cashback.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href="#register" className={`${btn} bg-[#F1FF03] text-[#160822] hover:bg-white`}>Reserve my spot</a>
@@ -355,24 +365,75 @@ export default function ResetChallenge() {
             )}
             <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#3B1A5E] pt-6">
               <div>
-                <div className="text-[22px] font-extrabold sm:text-[26px] md:text-[28px]">12</div>
-                <div className="text-sm text-[#CFC4DC]">coached sessions</div>
+                <div className="text-[22px] font-extrabold sm:text-[26px] md:text-[28px]">8 PT</div>
+                <div className="text-sm text-[#CFC4DC]">personal training sessions</div>
               </div>
               <div>
-                <div className="text-[22px] font-extrabold sm:text-[26px] md:text-[28px]">8 + 4</div>
-                <div className="text-sm text-[#CFC4DC]">personal + online group</div>
+                <div className="text-[22px] font-extrabold sm:text-[26px] md:text-[28px]">+6 free</div>
+                <div className="text-sm text-[#CFC4DC]">group training, nutrition, scans &amp; more</div>
               </div>
               <div>
                 <div className="text-[22px] font-extrabold sm:text-[26px] md:text-[28px]">
                   AED 1,999 <span className="text-[15px] font-semibold text-[#CFC4DC] line-through">2,500</span>
                 </div>
-                <div className="text-sm text-[#CFC4DC]">early bird, first 10 spots</div>
+                <div className="text-sm text-[#CFC4DC]">flash deal, first 10 joinees</div>
               </div>
               <div>
                 <div className="text-[22px] font-extrabold sm:text-[26px] md:text-[28px]">15–25 spots</div>
                 <div className="text-sm text-[#CFC4DC]">enrolment closes 10 Jan</div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The deal */}
+      <section id="deal" className="pt-16 md:pt-24">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-5 md:px-8">
+          <div className="flex max-w-[760px] flex-col gap-3">
+            <Eyebrow>THE DEAL</Eyebrow>
+            <H2>Pay for 8 sessions. Get the whole reset free.</H2>
+            <p className="m-0 text-[15px] leading-[1.6] text-[#CFC4DC] md:text-[17px]">
+              You only pay for your personal training. Everything else that makes 4 weeks actually work comes free.
+            </p>
+          </div>
+          <div className="grid items-stretch gap-5 lg:grid-cols-[4fr_8fr]">
+            <div className="flex flex-col gap-3.5 rounded-3xl bg-[#552583] p-6 md:p-8">
+              <div className="text-[13px] font-bold tracking-[.12em] text-[#EDE6F5]">YOU PAY FOR</div>
+              <div className="font-heading text-[26px] font-bold leading-[1.1] md:text-[34px]">8 personal training sessions</div>
+              <div className="text-[15px] leading-[1.6] text-[#EDE6F5]">1:1 with your ASF coach, 2 a week, at home, in the gym or online.</div>
+              <div className="mt-auto flex flex-col gap-2.5 border-t border-white/20 pt-5">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="text-[15px] text-[#EDE6F5]">Regular</span>
+                  <span className="text-[22px] font-bold text-[#CFC4DC] line-through">AED 2,500</span>
+                </div>
+                <div className="flex flex-col gap-0.5 rounded-2xl bg-[#F1FF03] px-[18px] py-4 text-[#160822]">
+                  <span className="text-xs font-extrabold tracking-[.1em]">FLASH DEAL · FIRST 10 JOINEES</span>
+                  <span className="text-[34px] font-extrabold leading-[1.05] md:text-[40px]">AED 1,999</span>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col gap-[18px] rounded-3xl border border-[#3B1A5E] bg-[#1F0D30] p-5 md:p-7">
+              <div className="text-[13px] font-bold tracking-[.12em] text-[#F1FF03]">YOU GET FREE</div>
+              <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+                {FREE_EXTRAS.map(([t, d]) => (
+                  <div key={t} className="flex flex-col gap-2 rounded-2xl border border-[#3B1A5E] bg-[#160822] p-5">
+                    <span className="self-start rounded-full bg-[#F1FF03] px-2.5 py-0.5 text-[11px] font-extrabold tracking-[.08em] text-[#160822]">FREE</span>
+                    <div className="text-[17px] font-bold">{t}</div>
+                    <div className="text-sm leading-[1.5] text-[#CFC4DC]">{d}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-[#F1FF03]/40 bg-[#F1FF03]/[.08] px-6 py-5">
+            <div className="text-[15px] font-semibold md:text-[17px]">
+              And it can pay for itself: <span className="font-extrabold text-[#F1FF03]">top 3 win up to 110% back</span>, everyone else who
+              finishes gets 20% cashback.
+            </div>
+            <a href="#prizes" className="whitespace-nowrap font-bold text-[#F1FF03] hover:text-white">
+              See the prizes ↓
+            </a>
           </div>
         </div>
       </section>
@@ -486,7 +547,7 @@ export default function ResetChallenge() {
           <div className="flex flex-col gap-[22px] rounded-3xl border border-[#3B1A5E] bg-[#1F0D30] p-6 md:p-8">
             {(
               [
-                ["Weight + fat % lost", "50 pts", "100%", "#F1FF03", "Body weight % and body fat % lost, combined, relative to your start. InBody scans at the start, mid-point and end."],
+                ["Weight + fat % lost", "50 pts", "100%", "#F1FF03", "Body weight % and body fat % lost, combined, relative to your start. InBody scans every 15 days: start, mid-point and end."],
                 ["Attendance", "30 pts", "60%", "#B48CE0", "Sessions attended out of 12"],
                 ["Effort and habits", "20 pts", "40%", "#ffffff", "Coach rating for effort, nutrition and steps"],
               ] as const
@@ -668,7 +729,7 @@ export default function ResetChallenge() {
               Reserve your spot and our team will WhatsApp you the payment link and your baseline scan slot. Enrolment closes 10 Jan.
             </p>
             <div className="mt-2 flex flex-col gap-1.5 rounded-[20px] bg-[#552583] p-6">
-              <div className="text-[13px] font-bold tracking-[.1em] text-[#F1FF03]">EARLY BIRD · FIRST 10 SPOTS</div>
+              <div className="text-[13px] font-bold tracking-[.1em] text-[#F1FF03]">FLASH DEAL · FIRST 10 JOINEES</div>
               <div className="flex items-baseline gap-3">
                 <span className="text-[40px] font-extrabold md:text-[44px]">AED 1,999</span>
                 <span className="text-lg text-[#CFC4DC] line-through">AED 2,500</span>
@@ -676,18 +737,25 @@ export default function ResetChallenge() {
               <div className="text-sm text-[#EDE6F5]">Then AED 2,500. Small cohort of 15 to 25 people.</div>
             </div>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
+              <li>
+                <span className="text-[#F1FF03]">✓</span>&nbsp; 8 personal training sessions with an ASF coach
+              </li>
               {[
-                "8 personal training sessions with an ASF coach",
-                "4 online group sessions",
-                "3 InBody body-composition scans",
-                "Live ranking and weekly shout-outs",
+                "4 online group sessions with founder Akshay",
+                "Personal nutrition plan",
+                "Habit and program accountability",
+                "3 InBody scans, every 15 days",
+                "20-min Mind Reset with Sangeeta",
                 "Private ASF Reset community group",
-                "20% cashback voucher if you finish outside the top 3",
               ].map((t) => (
-                <li key={t}>
-                  <span className="text-[#F1FF03]">✓</span>&nbsp; {t}
+                <li key={t} className="flex items-center gap-2">
+                  <span className="rounded-md bg-[#F1FF03] px-1.5 py-px text-[11px] font-extrabold tracking-[.06em] text-[#160822]">FREE</span>
+                  {t}
                 </li>
               ))}
+              <li>
+                <span className="text-[#F1FF03]">✓</span>&nbsp; Up to 110% back in the top 3, or 20% cashback if you finish
+              </li>
             </ul>
           </div>
 

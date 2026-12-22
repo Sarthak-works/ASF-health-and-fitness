@@ -51,8 +51,10 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
 
-          <PublicOnly>
+          <PublicOnly hideOn={["/reset-challenge"]}>
             <LeadPopup />
+          </PublicOnly>
+          <PublicOnly>
             <WhatsAppWidget />
           </PublicOnly>
           <CookieConsentBanner />

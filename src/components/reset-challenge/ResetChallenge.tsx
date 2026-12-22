@@ -45,18 +45,8 @@ type Person = {
 };
 
 const SAMPLE: Person[] = [
-  { name: "Sara M.", coach: "Hoyam", s: 9, fat: 12.4, wt: 5.1, eff: 4.8, tr: 1 },
-  { name: "Rahul K.", coach: "Hasnain", s: 9, fat: 11.8, wt: 5.6, eff: 4.6, tr: 0 },
-  { name: "Fatima A.", coach: "Rakesh", s: 9, fat: 10.9, wt: 4.4, eff: 4.9, tr: 1 },
-  { name: "Vikram S.", coach: "Karthik", s: 8, fat: 11.5, wt: 4.9, eff: 4.4, tr: -1 },
-  { name: "Noor H.", coach: "Dileef", s: 9, fat: 9.6, wt: 4.2, eff: 4.5, tr: 1 },
-  { name: "Arjun P.", coach: "Aniket", s: 9, fat: 8.8, wt: 4.6, eff: 4.7, tr: 0 },
-  { name: "Leena D.", coach: "Sujal", s: 8, fat: 9.9, wt: 3.7, eff: 4.2, tr: -1 },
-  { name: "Omar R.", coach: "Hoyam", s: 7, fat: 10.2, wt: 4.8, eff: 4.0, tr: 1 },
-  { name: "Priya N.", coach: "Hasnain", s: 9, fat: 7.5, wt: 3.3, eff: 4.3, tr: 0 },
-  { name: "James T.", coach: "Rakesh", s: 8, fat: 7.1, wt: 3.9, eff: 4.1, tr: -1 },
-  { name: "Aisha B.", coach: "Karthik", s: 6, fat: 6.4, wt: 2.8, eff: 3.8, tr: -1 },
-  { name: "Karan V.", coach: "Dileef", s: 7, fat: 5.2, wt: 2.9, eff: 3.9, tr: 0 },
+  { name: "Your name", coach: "Your coach", s: 9, fat: 12.4, wt: 5.6, eff: 4.8, tr: 1 },
+  { name: "Another participant", coach: "Their coach", s: 8, fat: 10.9, wt: 4.4, eff: 4.6, tr: 0 },
 ];
 
 const FREE_EXTRAS: [string, string][] = [
@@ -390,7 +380,7 @@ export default function ResetChallenge() {
       {/* The deal */}
       <section id="deal" className="pt-16 md:pt-24">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-5 md:px-8">
-          <div className="flex max-w-[760px] flex-col gap-3">
+          <div className="flex max-w-[1000px] flex-col gap-3">
             <Eyebrow>THE DEAL</Eyebrow>
             <H2>Pay for 8 sessions. Get the whole reset free.</H2>
             <p className="m-0 text-[15px] leading-[1.6] text-[#CFC4DC] md:text-[17px]">

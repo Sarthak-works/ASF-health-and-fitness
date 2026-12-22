@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 
 /* ------------------------------------------------------------------ */
 /*  Settings                                                           */
@@ -279,10 +278,10 @@ export default function ResetChallenge() {
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-[#2A1240] bg-[#160822]/95 backdrop-blur">
         <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-6 px-5 md:h-[76px] md:px-8">
-          <Link href="/" className="flex items-center gap-3 no-underline">
+          <a href="/" className="flex items-center gap-3 no-underline">
             <Image src="/100X100-ASF.png" alt="ASF Coaching" width={48} height={48} className="h-11 w-11 object-contain md:h-12 md:w-12" />
             <span className="text-[12px] font-bold tracking-[.14em] text-[#CFC4DC] md:text-[13px]">RESET CHALLENGE</span>
-          </Link>
+          </a>
           <nav className="hidden gap-7 text-sm font-semibold md:flex">
             <a href="#how" className="text-white hover:text-[#F1FF03]">How it works</a>
             <a href="#prizes" className="text-white hover:text-[#F1FF03]">Prizes</a>
@@ -799,8 +798,8 @@ export default function ResetChallenge() {
             <span>ASF Sport Coaching Services LLC · M2 - 310, BN Complex, Al Muteena, Dubai</span>
           </div>
           <div className="flex gap-5">
-            <Link href="/terms-of-service/" className="text-[#CFC4DC] hover:text-[#F1FF03]">Terms</Link>
-            <Link href="/privacy-policy/" className="text-[#CFC4DC] hover:text-[#F1FF03]">Privacy</Link>
+            <a href="/terms-of-service/" className="text-[#CFC4DC] hover:text-[#F1FF03]">Terms</a>
+            <a href="/privacy-policy/" className="text-[#CFC4DC] hover:text-[#F1FF03]">Privacy</a>
             <span>High Performance. Real Results.</span>
           </div>
         </div>

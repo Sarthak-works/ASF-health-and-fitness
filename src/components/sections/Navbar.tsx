@@ -15,6 +15,7 @@ const navLinks = [
   { name: "FAQ", href: "/#faq" },
   { name: "Blogs", href: "/#blog" },
   { name: "Contact Us", href: "/#contact" },
+  { name: "Reset Challenge", href: "/reset-challenge/" },
 ];
 
 export default function Navbar() {
@@ -107,7 +108,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center space-x-8">
+            <div className="hidden xl:flex items-center space-x-6 2xl:space-x-8">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.name}
@@ -115,7 +116,7 @@ export default function Navbar() {
                   initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.08, duration: 0.5 }}
-                  className="text-sm font-semibold text-white/90 transition-colors"
+                  className="whitespace-nowrap text-sm font-semibold text-white/90 transition-colors"
                 >
                   {link.name}
                 </motion.a>
@@ -123,14 +124,14 @@ export default function Navbar() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
-                className="bg-accent text-dark px-6 py-3 rounded-full text-sm font-bold shadow-lg hover:bg-yellow transition-all"
+                className="whitespace-nowrap bg-accent text-dark px-6 py-3 rounded-full text-sm font-bold shadow-lg hover:bg-yellow transition-all"
               >
                 <a href="/#contact"> Register Your Interest</a>
               </motion.button>
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="lg:hidden flex items-center">
+            <div className="xl:hidden flex items-center">
               <button
                 onClick={() => setIsOpen(true)}
                 className="p-2 text-white hover:text-accent transition-colors"

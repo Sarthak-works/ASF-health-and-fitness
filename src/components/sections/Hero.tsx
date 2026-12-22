@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -10,7 +10,8 @@ import { ArrowUpRight } from "lucide-react";
 /*  Wants a portrait-orientation photo; it is cropped to the right     */
 /*  half of the panel and anchored to the top.                         */
 /* ------------------------------------------------------------------ */
-const HERO_PORTRAIT = "/hero-slides/hero-banner1.jpg";
+// 2400px copy of hero-banner1.jpg (the 17 MB original is no longer used).
+const HERO_PORTRAIT = "/hero-slides/hero-banner1-2400.jpg";
 
 /* ------------------------------------------------------------------ */
 /*  Hero slides                                                        */
@@ -146,7 +147,12 @@ function CardStrip() {
       lastSet = el.scrollLeft;
     };
 
+    let onScreen = true;
     const loop = (t: number) => {
+      if (!onScreen || document.hidden) {
+        raf = 0;
+        return; // paused; resumed by the observer / visibilitychange below
+      }
       const dt = Math.min(t - last, 64);
       last = t;
 
@@ -176,10 +182,24 @@ function CardStrip() {
     el.addEventListener("wheel", touch, { passive: true });
     el.addEventListener("keydown", touch);
     window.addEventListener("resize", measure);
+
+    const resume = () => {
+      if (raf || !onScreen || document.hidden) return;
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      resume();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", resume);
     raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", resume);
       el.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
@@ -196,12 +216,7 @@ function CardStrip() {
   ).flat();
 
   return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 60 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: reduceMotion ? 0 : 0.7 }}
-      className="mt-6 w-full md:mt-8"
-    >
+    <div className="mt-6 w-full md:mt-8">
       {/* Endless horizontal strip. It drifts on its own from first load and
           can be swiped, dragged, trackpad-scrolled or arrow-keyed at any time;
           it pauses while the visitor is interacting and drifts on again
@@ -232,7 +247,7 @@ function CardStrip() {
           </div>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -255,13 +270,9 @@ function StarRating() {
 }
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
-
-  const rise = (delay: number) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.8, delay: reduceMotion ? 0 : delay },
-  });
+  /* Above-the-fold content is plain markup so it is fully visible in the
+     server HTML. It used to start at opacity 0, which kept the hero blank
+     until the JS bundle had downloaded and run. */
 
   return (
     /* The section itself is the full-bleed panel: it fills the viewport
@@ -316,24 +327,20 @@ export default function Hero() {
       {/* ---- Content ------------------------------------------------ */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 sm:px-6 md:pt-36">
         <div className="max-w-xl md:max-w-[70%]">
-          <motion.h1
-            {...rise(0.05)}
-            className="font-sans text-[clamp(2.1rem,5.2vw,4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white"
+          <h1 className="font-sans text-[clamp(2.1rem,5.2vw,4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white"
           >
             Adaptive. Sustainable.
             <br />
             <span className="text-white/55">Fitness.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            {...rise(0.25)}
-            className="mt-6 max-w-md text-sm leading-relaxed text-white/80 md:mt-9 md:text-base md:text-white/70"
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/80 md:mt-9 md:text-base md:text-white/70"
           >
             Specialized personal training on-demand. Expert coaches come to you
             — at home, in your gym, or anywhere you prefer.
-          </motion.p>
+          </p>
 
-          <motion.div {...rise(0.45)} className="mt-8 md:mt-10">
+          <div className="mt-8 md:mt-10">
             <a
               href="#contact"
               className="group inline-flex h-12 items-center gap-3 rounded-full bg-accent pl-6 pr-2 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-black transition hover:shadow-[0_16px_40px_-10px_rgba(241,255,3,0.6)] sm:pl-7 sm:text-xs sm:tracking-[0.18em]"
@@ -343,14 +350,14 @@ export default function Hero() {
                 <ArrowUpRight className="h-4 w-4 text-accent" />
               </span>
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div {...rise(0.6)} className="mt-6 space-y-2 md:mt-8">
+          <div className="mt-6 space-y-2 md:mt-8">
             <p className="text-xs text-white/70">
               Rated 4.9/5 by 500+ clients in Dubai
             </p>
             <StarRating />
-          </motion.div>
+          </div>
         </div>
       </div>
 

@@ -33,12 +33,8 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Left: Global Wellness Imagery with 3D Card */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative w-full"
+          <div
+            className="reveal-left relative w-full"
           >
             <CardContainer className="inter-var w-full h-full">
               <CardBody className="relative group/card bg-gray-50 dark:bg-black border-black/[0.1] w-full h-full rounded-3xl border overflow-hidden shadow-2xl">
@@ -59,12 +55,8 @@ export default function About() {
             </CardContainer>
 
             {/* Floating Badge (Hover effect removed) */}
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6, type: "spring", stiffness: 200 }}
-              className="absolute -bottom-6 -right-4 md:-bottom-8 md:-right-8 z-20 scale-75 md:scale-100"
+            <div
+              className="reveal-scale absolute -bottom-6 -right-4 md:-bottom-8 md:-right-8 z-20 scale-75 md:scale-100"
             >
               <div className="bg-white p-4 md:p-6 rounded-2xl shadow-xl flex items-center gap-3 md:gap-4 border border-gray-100">
                 <div className="mr-1 md:mr-2">
@@ -76,16 +68,12 @@ export default function About() {
                   </p>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right: Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="mt-8 lg:mt-0"
+          <div
+            className="reveal-right mt-8 lg:mt-0"
           >
             <span className="section-label mb-4">ABOUT US</span>
 
@@ -108,13 +96,9 @@ export default function About() {
 
             <div className="flex flex-col gap-y-3 mb-8">
               {checklist.map((item, i) => (
-                <motion.div
+                <div
                   key={item}
-                  initial={{ y: 15, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4 + i * 0.15 }}
-                  className="flex items-center gap-4 group"
+                  className="reveal flex items-center gap-4 group"
                 >
                   <div className="bg-purple/10 p-1 rounded-full group-hover:bg-purple transition-colors duration-300">
                     <CheckCircle2
@@ -125,7 +109,7 @@ export default function About() {
                   <span className="text-dark font-semibold leading-tight">
                     {item}
                   </span>
-                </motion.div>
+                </div>
               ))}
             </div>
 
@@ -137,7 +121,7 @@ export default function About() {
             >
               Book your free assessment
             </motion.a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

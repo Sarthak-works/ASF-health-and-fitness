@@ -84,7 +84,7 @@ export function ContactBlock() {
       <p className="text-[#1A1A1A] font-semibold">
         Akshay Sahu Sports Coaching Services LLC
       </p>
-      <p>Fonds Building, Sheikh Zayed Road, Office 2, Dubai, UAE</p>
+      <p>M2 - 310, BN Complex, Al Muteena, Dubai, UAE</p>
       <p>
         Email:{" "}
         <a

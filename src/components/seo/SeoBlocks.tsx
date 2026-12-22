@@ -88,7 +88,7 @@ export function buildJsonLd({
         email: "akshay@asfcoaching.com",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Fonds Building, Sheikh Zayed Road, Office 2",
+          streetAddress: "M2 - 310, BN Complex, Al Muteena",
           addressLocality: "Dubai",
           addressCountry: "AE",
         },

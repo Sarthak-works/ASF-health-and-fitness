@@ -438,6 +438,10 @@ export default function LeadershipTeam() {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const trackRef = useRef<HTMLDivElement>(null);
+  const hasMounted = useRef(false);
+  useEffect(() => {
+    hasMounted.current = true;
+  }, []);
 
   const visible = useMemo(
     () => (filter === "all" ? TEAM : TEAM.filter((m) => m.group === filter)),
@@ -500,20 +504,13 @@ export default function LeadershipTeam() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
         {/* ── Heading ── */}
         <div className="text-center mb-8 md:mb-10 min-w-0">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="section-label mb-3 block"
+          <span
+            className="reveal section-label mb-3 block"
           >
             THE ASF TEAM
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.05 }}
-            className="headline-medium mb-3 break-words"
+          </span>
+          <h2
+            className="reveal headline-medium mb-3 break-words"
             style={{
               fontSize: "clamp(1.6rem, 6vw, 3rem)",
               lineHeight: 1.15,
@@ -521,13 +518,9 @@ export default function LeadershipTeam() {
             }}
           >
             Led By Experience. Built By Specialists.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-gray-500 text-sm md:text-base max-w-xl mx-auto"
+          </h2>
+          <p
+            className="reveal text-gray-500 text-sm md:text-base max-w-xl mx-auto"
           >
             <span className="font-bold text-purple">{totalPeople} experts</span>{" "}
             across{" "}
@@ -535,7 +528,7 @@ export default function LeadershipTeam() {
               {GROUPS.length} specialisations
             </span>
             , from strength and performance to nutrition and mental well-being.
-          </motion.p>
+          </p>
         </div>
 
         {/* ── Filters + arrows ── */}
@@ -610,7 +603,9 @@ export default function LeadershipTeam() {
             <motion.div
               key={m.name}
               data-card
-              initial={{ opacity: 0, y: 20 }}
+              /* Visible in the server HTML; the fade-in only runs when the
+                 filter changes after the page has loaded. */
+              initial={hasMounted.current ? { opacity: 0, y: 20 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05, duration: 0.35 }}
               className="snap-start min-w-0"

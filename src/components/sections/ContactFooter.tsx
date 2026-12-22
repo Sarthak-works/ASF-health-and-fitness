@@ -161,11 +161,8 @@ export default function ContactFooter({
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center">
           {/* Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-6 w-full"
+          <div
+            className="reveal text-center mb-6 w-full"
           >
             <span className="text-accent text-[10px] font-bold uppercase tracking-[0.3em] mb-2 block">
               {eyebrow}
@@ -177,30 +174,22 @@ export default function ContactFooter({
               words={subtitle}
               className="text-gray-400 text-sm max-w-lg mx-auto leading-relaxed font-normal text-center"
             />
-          </motion.div>
+          </div>
 
           {/* Book now badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            className="mb-4"
+          <div
+            className="reveal-scale mb-4"
           >
             <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 text-accent font-bold text-xs uppercase tracking-widest px-5 py-2.5 rounded-full select-none cursor-default">
               <Flame className="w-3.5 h-3.5 animate-pulse" />
               Only few slots remaining - Book now
               <Flame className="w-3.5 h-3.5 animate-pulse" />
             </div>
-          </motion.div>
+          </div>
 
           {/* Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="w-full bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm"
+          <div
+            className="reveal w-full bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm"
           >
             {submitted ? (
               <motion.div
@@ -223,13 +212,9 @@ export default function ContactFooter({
                 noValidate
               >
                 {formFields.map((field, i) => (
-                  <motion.div
+                  <div
                     key={field.id}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 + i * 0.08 }}
-                    className="space-y-1.5"
+                    className="reveal space-y-1.5"
                   >
                     <Label
                       htmlFor={field.id}
@@ -249,17 +234,13 @@ export default function ContactFooter({
                         {errors[field.id as keyof FormData]?.message as string}
                       </p>
                     )}
-                  </motion.div>
+                  </div>
                 ))}
 
                 {/* Coaching type + budget */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 pb-1">
-                  <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 }}
-                    className="space-y-1.5"
+                  <div
+                    className="reveal space-y-1.5"
                   >
                     <Label
                       htmlFor="coachingType"
@@ -283,14 +264,10 @@ export default function ContactFooter({
                         {errors.coachingType.message}
                       </p>
                     )}
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.35 }}
-                    className="space-y-1.5"
+                  <div
+                    className="reveal space-y-1.5"
                   >
                     <Label
                       htmlFor="budget"
@@ -315,17 +292,13 @@ export default function ContactFooter({
                         {errors.budget.message}
                       </p>
                     )}
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* ---- Preferred date + time slot ---- */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-1">
-                  <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 }}
-                    className="space-y-1.5"
+                  <div
+                    className="reveal space-y-1.5"
                   >
                     <Label
                       htmlFor="preferredDate"
@@ -366,14 +339,10 @@ export default function ContactFooter({
                         {errors.preferredDate.message}
                       </p>
                     )}
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.45 }}
-                    className="space-y-1.5"
+                  <div
+                    className="reveal space-y-1.5"
                   >
                     <Label
                       htmlFor="preferredTimeSlot"
@@ -406,16 +375,12 @@ export default function ContactFooter({
                         {errors.preferredTimeSlot.message}
                       </p>
                     )}
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Message */}
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5 }}
-                  className="space-y-1.5"
+                <div
+                  className="reveal space-y-1.5"
                 >
                   <div className="flex justify-between items-center">
                     <Label
@@ -443,7 +408,7 @@ export default function ContactFooter({
                       {errors.message.message}
                     </p>
                   )}
-                </motion.div>
+                </div>
 
                 {submitError && (
                   <p className="text-red-400 text-[11px] text-center">
@@ -451,11 +416,8 @@ export default function ContactFooter({
                   </p>
                 )}
 
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.55 }}
+                <div
+                  className="reveal"
                 >
                   <MovingBorderButton
                     as="button"
@@ -469,10 +431,10 @@ export default function ContactFooter({
                     <Send className="w-3.5 h-3.5" />
                     {isSubmitting ? "Sending..." : "Send Message"}
                   </MovingBorderButton>
-                </motion.div>
+                </div>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </section>
 

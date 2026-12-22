@@ -30,7 +30,7 @@
 //     col: "left",
 //     question: "Where are the training sessions conducted?",
 //     answer:
-//       "Sessions are conducted at our flagship facility: Fonds Building, Sheikh Zayed Road, Office 2, Dubai. We are also proud to have tie-up facilities across Dubai and offer flexible at-home or outdoor training to provide maximum convenience for our clients.",
+//       "Sessions are conducted at our flagship facility: M2 - 310, BN Complex, Al Muteena, Dubai. We are also proud to have tie-up facilities across Dubai and offer flexible at-home or outdoor training to provide maximum convenience for our clients.",
 //   },
 //   {
 //     col: "left",
@@ -291,7 +291,7 @@ const faqData = [
     col: "left",
     question: "Where are the training sessions conducted?",
     answer:
-      "Sessions are conducted at our flagship facility: Fonds Building, Sheikh Zayed Road, Office 2, Dubai. We are also proud to have tie-up facilities across Dubai and offer flexible at-home or outdoor training to provide maximum convenience for our clients.",
+      "Sessions are conducted at our flagship facility: M2 - 310, BN Complex, Al Muteena, Dubai. We are also proud to have tie-up facilities across Dubai and offer flexible at-home or outdoor training to provide maximum convenience for our clients.",
   },
   {
     col: "left",
@@ -376,12 +376,8 @@ function FAQItem({
   const [open, setOpen] = useState(false);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.08 }}
-      className={`border-b border-gray-100 last:border-0 relative ${open ? "z-10" : ""}`}
+    <div
+      className={`reveal border-b border-gray-100 last:border-0 relative ${open ? "z-10" : ""}`}
     >
       <button
         onClick={() => setOpen(!open)}
@@ -420,7 +416,7 @@ function FAQItem({
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 
@@ -432,34 +428,22 @@ export default function FAQ() {
     >
       {/* Lamp Header */}
       <LampContainer className="mb-0">
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="section-label !text-black mb-4 font-black"
+        <span
+          className="reveal section-label !text-black mb-4 font-black"
         >
           GOT QUESTIONS?
-        </motion.span>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="headline-medium text-center"
+        </span>
+        <h2
+          className="reveal headline-medium text-center"
         >
           Frequently Asked Questions
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
-          className="text-gray-500 text-lg max-w-xl mt-4 text-center"
+        </h2>
+        <p
+          className="reveal text-gray-500 text-lg max-w-xl mt-4 text-center"
         >
           Everything you need to know before taking the first step toward your
           transformation.
-        </motion.p>
+        </p>
       </LampContainer>
 
       {/* Accordion Grid */}

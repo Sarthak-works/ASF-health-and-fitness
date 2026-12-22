@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import CountUp from 'react-countup';
 
@@ -22,13 +21,9 @@ export default function Stats() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap justify-center gap-12 md:gap-x-24 md:gap-y-16 text-center">
           {stats.map((stat, i) => (
-            <motion.div
+            <div
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15, duration: 0.6 }}
-              className="flex flex-col items-center"
+              className="reveal flex flex-col items-center"
             >
               <div className="text-accent text-5xl md:text-7xl font-black mb-4 flex items-baseline">
                 {inView ? (
@@ -45,7 +40,7 @@ export default function Stats() {
               <p className="text-white font-bold uppercase tracking-widest text-sm max-w-[180px] mx-auto opacity-80">
                 {stat.label}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -102,11 +102,8 @@ export default function Services() {
       className="min-h-[100dvh] flex items-center bg-white overflow-hidden py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-8"
+        <div
+          className="reveal mb-8"
         >
           <h2 className="text-3xl lg:text-4xl font-bold text-dark mb-2">
             Our Featured Services
@@ -115,18 +112,14 @@ export default function Services() {
             words="Tailored fitness programs built around your lifestyle, goals, and schedule."
             className="text-gray-600 max-w-xl mx-auto text-sm lg:text-base font-normal text-center"
           />
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 lg:gap-6 max-w-5xl mx-auto">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05, duration: 0.5 }}
               whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className="p-6 bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-purple/5 transition-all text-left flex flex-col items-start group"
+              className="reveal p-6 bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-purple/5 transition-all text-left flex flex-col items-start group"
             >
               <div className="w-10 h-10 bg-purple/5 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple transition-colors duration-300">
                 <div className="scale-75 text-purple group-hover:text-white transition-colors">

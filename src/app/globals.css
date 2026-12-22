@@ -144,3 +144,74 @@ html.lenis {
   color: #7e22ce;
   text-decoration: underline;
 }
+
+/* Scroll reveal, pure CSS (replaces framer-motion whileInView).
+   Content is visible by default: only browsers that support scroll-driven
+   animations animate it, so a section can never stay blank waiting for JS.
+   Uses the standalone translate/scale properties so it composes with
+   Tailwind transform utilities (e.g. scale-75) instead of overriding them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .reveal { --reveal-translate: 0 20px; }
+    .reveal-left { --reveal-translate: -50px 0; }
+    .reveal-right { --reveal-translate: 50px 0; }
+    .reveal-scale { --reveal-scale: 0.6; }
+
+    /* view() tracks the nearest scroll container, and overflow: hidden
+       makes one (as does body's overflow-x: hidden). That would pin every
+       reveal to its section instead of the page, so they never animate.
+       overflow: clip clips identically without being a scroll container. */
+    body {
+      overflow-x: clip;
+    }
+    .overflow-hidden:has(
+        .reveal,
+        .reveal-left,
+        .reveal-right,
+        .reveal-scale,
+        .reveal-word
+      ) {
+      overflow: clip;
+    }
+
+    /* TextGenerateEffect: words fade in one after another as the line
+       enters the viewport (stagger via --i, capped for long lines). */
+    .reveal-word {
+      animation: reveal-word-in linear both;
+      animation-timeline: view();
+      animation-range: entry min(calc(var(--i) * 3%), 45%)
+        entry min(calc(40% + var(--i) * 3%), 85%);
+    }
+  }
+}
+
+@keyframes reveal-word-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+@keyframes reveal-word-in-plain {
+  from {
+    opacity: 0;
+  }
+}
+.reveal-word.reveal-word-no-blur {
+  animation-name: reveal-word-in-plain;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: var(--reveal-translate, none);
+    scale: var(--reveal-scale, none);
+  }
+}

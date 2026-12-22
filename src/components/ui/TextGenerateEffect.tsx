@@ -1,62 +1,38 @@
-"use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
+/* Word-by-word fade/blur-in, done in CSS (see .reveal-word in globals.css).
+   The words are visible in the server HTML; browsers with scroll-driven
+   animation support animate them as the text scrolls into view. Previously
+   every word started at opacity 0 and waited for framer-motion to hydrate. */
 export const TextGenerateEffect = ({
   words,
   className,
   filter = true,
-  duration = 0.5,
 }: {
   words: string;
   className?: string;
   filter?: boolean;
+  /** Kept for API compatibility; timing now comes from scroll position. */
   duration?: number;
 }) => {
   const wordsArray = words.split(" ");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-10%" });
-
-  const container = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.12 }
-    }
-  };
-
-  const wordAnim = {
-    hidden: { opacity: 0, y: 30, filter: filter ? "blur(10px)" : "none" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: filter ? "blur(0px)" : "none",
-      transition: { duration: duration ? duration : 1, ease: "easeOut" as const }
-    }
-  };
 
   return (
-    <div className={cn("font-bold", className)} ref={ref}>
+    <div className={cn("font-bold", className)}>
       <div>
         <div className="leading-[1.1]">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-          >
-            {wordsArray.map((word, idx) => {
-              return (
-                <motion.span
-                  key={word + idx}
-                  variants={wordAnim}
-                  className="opacity-0"
-                >
-                  {word}{" "}
-                </motion.span>
-              );
-            })}
-          </motion.div>
+          <div>
+            {wordsArray.map((word, idx) => (
+              <span
+                key={word + idx}
+                className={cn("reveal-word", !filter && "reveal-word-no-blur")}
+                style={{ "--i": idx } as CSSProperties}
+              >
+                {word}{" "}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>

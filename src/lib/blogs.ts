@@ -21,14 +21,7 @@ export type Blog = {
   createdAt?: any;
 };
 
-export const formatBlogDate = (ts?: { seconds: number }) =>
-  ts
-    ? new Date(ts.seconds * 1000).toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
-    : "";
+export { formatBlogDate } from "./utils";
 
 export async function getPublishedBlogs(): Promise<Blog[]> {
   const q = query(collection(db, "blogs"), where("published", "==", true));

@@ -212,4 +212,4 @@ export const HOME_TRAINING_AREAS = [
   "Deira",
 ];
 
-export const HQ_ADDRESS = "Fonds Building, Sheikh Zayed Road, Office 2, Dubai";
+export const HQ_ADDRESS = "M2 - 310, BN Complex, Al Muteena, Dubai";

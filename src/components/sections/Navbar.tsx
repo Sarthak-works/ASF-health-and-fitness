@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import debounce from "lodash/debounce";
 
 const navLinks = [
   { name: "About Us", href: "/#about" },
@@ -21,7 +20,6 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [videoBgColor, setVideoBgColor] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -53,29 +51,32 @@ export default function Navbar() {
     return () => video.removeEventListener("loadeddata", handleLoadedData);
   }, []);
 
-  const handleScroll = useCallback(
-    debounce(() => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-      setLastScrollY(currentScrollY);
-    }, 10),
-    [lastScrollY],
-  );
-
+  /* One passive scroll listener for the component's lifetime. The last
+     position lives in a ref, so scrolling no longer re-renders the navbar,
+     re-creates the handler and re-attaches the listener on every event;
+     state only changes when visibility actually flips. */
+  const lastScrollY = useRef(0);
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setIsVisible(!(y > lastScrollY.current && y > 100));
+        lastScrollY.current = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       <motion.nav
         style={videoBgColor ? { backgroundColor: videoBgColor } : undefined}
-        initial={{ y: -100, opacity: 0 }}
+        initial={false}
         animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
         className={cn(
@@ -93,6 +94,7 @@ export default function Navbar() {
                   ref={videoRef}
                   crossOrigin="anonymous"
                   src="/logov.mp4"
+                  poster="/logo-poster.png"
                   autoPlay
                   loop
                   muted
@@ -110,7 +112,7 @@ export default function Navbar() {
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  initial={{ opacity: 0, y: -20 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.08, duration: 0.5 }}
                   className="text-sm font-semibold text-white/90 transition-colors"
@@ -167,6 +169,7 @@ export default function Navbar() {
               <div className="flex justify-between items-center mb-12">
                 <video
                   src="/logov.mp4"
+                  poster="/logo-poster.png"
                   autoPlay
                   loop
                   muted

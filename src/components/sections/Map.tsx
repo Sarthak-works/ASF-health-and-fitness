@@ -190,15 +190,16 @@
 //Map.tsx
 "use client";
 
-import {
-  Map,
-  MapMarker,
-  MarkerContent,
-  MarkerLabel,
-  MarkerPopup,
-  MapControls,
-} from "@/components/ui/map";
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useAfterLoad } from "@/lib/useAfterLoad";
+
+/* MapLibre is ~1 MB of JS, so it is fetched once the page has finished
+   loading (browser idle) instead of with the first render. ui/map itself
+   still waits until the map is near the viewport before starting WebGL. */
+const DubaiMap = dynamic(() => import("./DubaiMap"), {
+  ssr: false,
+  loading: () => <div className="h-full w-full bg-gray-100" />,
+});
 const dubaiLocations = [
   {
     id: 1,
@@ -302,13 +303,7 @@ const dubaiLocations = [
 ];
 
 export default function MapSection() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
+  const ready = useAfterLoad();
   return (
     <section className="flex flex-col bg-white overflow-hidden pt-0 pb-20">
       <div className="text-center mb-12 px-4">
@@ -324,47 +319,11 @@ export default function MapSection() {
 
       {/* Map */}
       <div className="w-full h-[560px]">
-        <Map
-          center={[55.2962, 25.2048]}
-          zoom={10.5}
-          scrollZoom={!isMobile}
-          touchZoomRotate={!isMobile}
-          touchPitch={!isMobile}
-          dragPan={!isMobile}
-        >
-          <MapControls
-            position="bottom-right"
-            showZoom
-            showLocate
-            showFullscreen
-          />
-
-          {dubaiLocations.map((loc) => (
-            <MapMarker key={loc.id} longitude={loc.lng} latitude={loc.lat}>
-              <MarkerContent>
-                <div className="relative flex items-center justify-center">
-                  <span
-                    className="absolute inline-flex h-5 w-5 rounded-full opacity-40 animate-ping"
-                    style={{ backgroundColor: loc.dot }}
-                  />
-                  <div
-                    className="relative size-4 rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-125 transition-transform duration-150"
-                    style={{ backgroundColor: loc.dot }}
-                  />
-                </div>
-                <MarkerLabel position="bottom">{loc.label}</MarkerLabel>
-              </MarkerContent>
-
-              <MarkerPopup className="w-36 overflow-hidden" closeButton>
-                <div className="px-3 py-3">
-                  <p className="font-bold text-foreground text-sm leading-tight">
-                    {loc.name}
-                  </p>
-                </div>
-              </MarkerPopup>
-            </MapMarker>
-          ))}
-        </Map>
+        {ready ? (
+          <DubaiMap locations={dubaiLocations} />
+        ) : (
+          <div className="h-full w-full bg-gray-100" />
+        )}
       </div>
 
       {/* ── Location Pills Grid ──────────────────────── */}

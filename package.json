@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node -e \"require('fs').copyFileSync('public/.htaccess', 'out/.htaccess')\"",
     "start": "next start",
     "lint": "eslint"
   },

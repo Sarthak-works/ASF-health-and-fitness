@@ -18,8 +18,8 @@ const contactDetails = [
     icon: MapPin,
     label: "Address",
     companyName: "ASF Sport Coaching Services LLC",
-    value: "Fonds Building, Sheikh Zayed Road, Office 2, Dubai, UAE",
-    href: "https://maps.google.com/?q=Fonds+Building+Sheikh+Zayed+Road+Office+2+Dubai",
+    value: "M2 - 310, BN Complex, Al Muteena, Dubai, UAE",
+    href: "https://maps.google.com/?q=M2+-+310+BN+Complex+Al+Muteena+Dubai",
   },
   {
     icon: Mail,
@@ -32,7 +32,6 @@ const contactDetails = [
     label: "Phone",
     values: [
       { text: "+971 54 381 4174", href: "tel:+971543814174" },
-      { text: "+971 54 275 3245", href: "tel:+971542753245" },
     ],
   },
   {
@@ -182,12 +181,9 @@ export default function Footer() {
               );
 
               return (
-                <motion.div
+                <div
                   key={item.label}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.05 * i }}
+                  className="reveal"
                 >
                   {"href" in item ? (
                     <a
@@ -205,7 +201,7 @@ export default function Footer() {
                   ) : (
                     inner
                   )}
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -221,16 +217,8 @@ export default function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, scale: 0 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                  delay: 0.3 + i * 0.1,
-                  type: "spring",
-                  stiffness: 200,
-                }}
                 whileHover={{ scale: 1.1, y: -2 }}
-                className="bg-white/5 hover:bg-accent/20 border border-white/10 hover:border-accent/40 p-2.5 rounded-xl text-gray-400 hover:text-accent transition-all duration-200"
+                className="reveal-scale bg-white/5 hover:bg-accent/20 border border-white/10 hover:border-accent/40 p-2.5 rounded-xl text-gray-400 hover:text-accent transition-all duration-200"
                 aria-label={s.label}
               >
                 <s.icon className="w-4 h-4" />

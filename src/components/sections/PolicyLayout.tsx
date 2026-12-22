@@ -84,7 +84,7 @@ export function ContactBlock() {
       <p className="text-[#1A1A1A] font-semibold">
         Akshay Sahu Sports Coaching Services LLC
       </p>
-      <p>Fonds Building, Sheikh Zayed Road, Office 2, Dubai, UAE</p>
+      <p>M2 - 310, BN Complex, Al Muteena, Dubai, UAE</p>
       <p>
         Email:{" "}
         <a
@@ -101,13 +101,6 @@ export function ContactBlock() {
           className="text-purple font-medium hover:underline"
         >
           +971 54 381 4174
-        </a>
-        {" / "}
-        <a
-          href="tel:+971542753245"
-          className="text-purple font-medium hover:underline"
-        >
-          +971 54 275 3245
         </a>
       </p>
       <p>Business Hours: Monday–Saturday: 6AM–8PM, Sunday: Closed</p>

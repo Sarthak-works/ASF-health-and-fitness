@@ -58,26 +58,22 @@ function Carousel() {
         }}
       >
         {SCREENSHOTS.map((src, i) => (
-          <motion.div
+          <div
             key={i}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1, ease: "easeOut" }}
             style={{
               width: CARD_W,
               flexShrink: 0,
               scrollSnapAlign: "start",
               aspectRatio: "9/16",
             }}
-            className="relative overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300"
+            className="reveal relative overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300"
           >
             <img
               src={src}
               alt={`Accountability screenshot ${i + 1}`}
               className="w-full h-full object-contain bg-black"
             />
-          </motion.div>
+          </div>
         ))}
       </div>
 
@@ -109,12 +105,8 @@ export default function Accountability() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.7 }}
-            className="headline-medium text-center"
+          <h2
+            className="reveal headline-medium text-center"
           >
             We Show Up{" "}
             <span className="relative inline-block">
@@ -135,70 +127,50 @@ export default function Accountability() {
               </svg>
             </span>{" "}
             For You.
-          </motion.h2>
+          </h2>
 
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.35 }}
-            className="section-label !text-black mt-5 block font-black"
+          <span
+            className="reveal section-label !text-black mt-5 block font-black"
           >
             DAILY ACCOUNTABILITY
-          </motion.span>
+          </span>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.45 }}
-            className="text-gray-500 text-lg max-w-2xl mx-auto mt-4"
+          <p
+            className="reveal text-gray-500 text-lg max-w-2xl mx-auto mt-4"
           >
             Transformation doesn't happen in the gym alone - it's built in the
             quiet moments between sessions. Our coaches follow up daily on
             nutrition, sleep, steps, and habits so nothing falls through the
             cracks.
-          </motion.p>
+          </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="mb-16"
+        <div
+          className="reveal mb-16"
         >
           <Carousel />
-        </motion.div>
+        </div>
 
         <div className="flex flex-col items-center gap-8 max-w-2xl mx-auto">
           <ul className="space-y-5 w-full">
             {pillars.map((text, i) => (
-              <motion.li
+              <li
                 key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + i * 0.1 }}
-                className="flex items-start gap-4"
+                className="reveal flex items-start gap-4"
               >
                 <CheckCircle2 className="w-6 h-6 text-purple flex-shrink-0 mt-0.5" />
                 <span className="text-dark font-semibold text-lg leading-snug">
                   {text}
                 </span>
-              </motion.li>
+              </li>
             ))}
           </ul>
 
           <motion.a
             href="#contact"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.65 }}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex h-14 items-center justify-center rounded-full bg-purple px-8 font-black text-white border-[3px] border-purple hover:bg-yellow hover:text-black hover:border-yellow hover:shadow-[0_0_30px_-5px_#F1FF03] transition-all duration-300 text-[15px] tracking-widest uppercase"
+            className="reveal inline-flex h-14 items-center justify-center rounded-full bg-purple px-8 font-black text-white border-[3px] border-purple hover:bg-yellow hover:text-black hover:border-yellow hover:shadow-[0_0_30px_-5px_#F1FF03] transition-all duration-300 text-[15px] tracking-widest uppercase"
           >
             Start Your Journey
           </motion.a>

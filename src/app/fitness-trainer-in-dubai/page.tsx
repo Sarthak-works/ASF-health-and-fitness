@@ -38,7 +38,6 @@ import {
   PARTNER_GYM_AREAS,
   SITE_URL,
   VIDEO_TESTIMONIALS,
-  coachPlaceholder,
 } from "@/lib/seo-content";
 
 const PATH = "/fitness-trainer-in-dubai/";
@@ -307,13 +306,7 @@ export default function FitnessTrainerDubaiPage() {
           </p>
         }
       >
-        <CoachGrid
-          coaches={[
-            coachPlaceholder("Senior Fitness Coach"),
-            coachPlaceholder("Strength Coach"),
-            coachPlaceholder("Performance Coach"),
-          ]}
-        />
+        <CoachGrid names={["Karthik Jadhav"]} />
       </Section>
 
       <Section

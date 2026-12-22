@@ -428,81 +428,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
-
-/* Specialisation groups. These become the filter pills (with live counts). */
-const GROUPS = [
-  { id: "senior", label: "Senior Coaches" },
-  { id: "corporate", label: "Corporate Wellness" },
-  { id: "expert", label: "Expert Coaches" },
-  { id: "nutrition", label: "Nutrition" },
-  { id: "mental", label: "Mental Well-being" },
-] as const;
-
-type GroupId = (typeof GROUPS)[number]["id"];
-
-interface Member {
-  name: string;
-  role: string;
-  src: string;
-  group?: GroupId; // optional: the founder card only shows under "All"
-}
-
-/* Flow Team (Leo, Isha, Gokul) has been removed. The founder is now the first
-   card in the team list and appears only under the "All" filter. */
-const TEAM: Member[] = [
-  {
-    name: "Akshay Sahu",
-    role: "Founder / CMO, ASF Coaching",
-    src: "/Akshay.jpeg",
-    // no group, so he appears first under "All" and in no other filter
-  },
-  {
-    name: "Hoyam Ahmed",
-    role: "Fitness Coach",
-    src: "/coach-hoyam.webp",
-    group: "senior",
-  },
-  {
-    name: "Mohammed Hasnain",
-    role: "Strength Coach",
-    src: "/coach-hasnain.webp",
-    group: "senior",
-  },
-  {
-    name: "Rakesh",
-    role: "Corporate Coach",
-    src: "/Rakesh.jpg",
-    group: "corporate",
-  },
-  {
-    name: "Karthik Jadhav",
-    role: "Performance Coach",
-    src: "/coach-karthik.webp",
-    group: "expert",
-  },
-  {
-    name: "Dileef Thahir",
-    role: "Elite Trainer",
-    src: "/coach-dileef.webp",
-    group: "expert",
-  },
-  { name: "Aniket", role: "Coach", src: "/coach-aniket.webp", group: "expert" },
-  { name: "Sujal", role: "Coach", src: "/coach-sujal.webp", group: "expert" },
-  {
-    name: "Harsha Nachane",
-    role: "Clinical Nutritionist",
-    src: "/harsha.jpeg",
-    group: "nutrition",
-  },
-  {
-    name: "Sangeeta",
-    role: "Psychologist",
-    src: "/sangeeta.jpeg",
-    group: "mental",
-  },
-];
+import { GROUPS, TEAM, type GroupId } from "@/lib/team";
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -512,6 +438,10 @@ export default function LeadershipTeam() {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const trackRef = useRef<HTMLDivElement>(null);
+  const hasMounted = useRef(false);
+  useEffect(() => {
+    hasMounted.current = true;
+  }, []);
 
   const visible = useMemo(
     () => (filter === "all" ? TEAM : TEAM.filter((m) => m.group === filter)),
@@ -574,20 +504,13 @@ export default function LeadershipTeam() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
         {/* ── Heading ── */}
         <div className="text-center mb-8 md:mb-10 min-w-0">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="section-label mb-3 block"
+          <span
+            className="reveal section-label mb-3 block"
           >
             THE ASF TEAM
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.05 }}
-            className="headline-medium mb-3 break-words"
+          </span>
+          <h2
+            className="reveal headline-medium mb-3 break-words"
             style={{
               fontSize: "clamp(1.6rem, 6vw, 3rem)",
               lineHeight: 1.15,
@@ -595,13 +518,9 @@ export default function LeadershipTeam() {
             }}
           >
             Led By Experience. Built By Specialists.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-gray-500 text-sm md:text-base max-w-xl mx-auto"
+          </h2>
+          <p
+            className="reveal text-gray-500 text-sm md:text-base max-w-xl mx-auto"
           >
             <span className="font-bold text-purple">{totalPeople} experts</span>{" "}
             across{" "}
@@ -609,7 +528,7 @@ export default function LeadershipTeam() {
               {GROUPS.length} specialisations
             </span>
             , from strength and performance to nutrition and mental well-being.
-          </motion.p>
+          </p>
         </div>
 
         {/* ── Filters + arrows ── */}
@@ -684,7 +603,9 @@ export default function LeadershipTeam() {
             <motion.div
               key={m.name}
               data-card
-              initial={{ opacity: 0, y: 20 }}
+              /* Visible in the server HTML; the fade-in only runs when the
+                 filter changes after the page has loaded. */
+              initial={hasMounted.current ? { opacity: 0, y: 20 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05, duration: 0.35 }}
               className="snap-start min-w-0"

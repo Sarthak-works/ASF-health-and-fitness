@@ -7,7 +7,6 @@ import {
   Info,
   MapPin,
   Quote,
-  UserRound,
 } from "lucide-react";
 import { FaAppStoreIos, FaGooglePlay, FaWhatsapp } from "react-icons/fa";
 import Navbar from "@/components/sections/Navbar";
@@ -22,7 +21,6 @@ import {
   TRUST_STATS,
   whatsappLink,
   type ClientResult,
-  type CoachProfile,
 } from "@/lib/seo-content";
 
 /* Building blocks for the standalone SEO landing pages. Every block renders on
@@ -90,7 +88,7 @@ export function buildJsonLd({
         email: "akshay@asfcoaching.com",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Fonds Building, Sheikh Zayed Road, Office 2",
+          streetAddress: "M2 - 310, BN Complex, Al Muteena",
           addressLocality: "Dubai",
           addressCountry: "AE",
         },
@@ -480,57 +478,7 @@ export function Steps({ steps }: { steps: { title: string; body: string }[] }) {
 
 /* ─── Coaches ────────────────────────────────────────────────────────────── */
 
-export function CoachGrid({ coaches }: { coaches: CoachProfile[] }) {
-  return (
-    <div
-      className={`grid gap-6 md:grid-cols-2 ${coaches.length > 2 ? "lg:grid-cols-3" : "max-w-4xl"}`}
-    >
-      {coaches.map((c, i) => (
-        <article
-          key={`${c.name}-${i}`}
-          className={`overflow-hidden rounded-2xl bg-white shadow-sm ${
-            c.placeholder
-              ? "border-2 border-dashed border-purple/40"
-              : "border border-gray-100"
-          }`}
-        >
-          <div className="relative aspect-[4/3] bg-gradient-to-br from-[#f6f0fb] to-[#e9dcf5]">
-            {c.photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={c.photo}
-                alt={`${c.name}, ${c.role} at ASF Coaching Dubai`}
-                className="h-full w-full object-cover object-top"
-              />
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-2 text-purple/50">
-                <UserRound className="h-20 w-20" strokeWidth={1.2} />
-                <span className="text-xs font-semibold uppercase tracking-widest">
-                  Coach photo to be added
-                </span>
-              </div>
-            )}
-          </div>
-          <div className="p-6">
-            <h3 className="text-xl font-bold text-gray-900">{c.name}</h3>
-            <p className="text-sm font-semibold text-purple">{c.role}</p>
-            <p className="mt-3 text-sm leading-relaxed text-gray-600">{c.bio}</p>
-            <dl className="mt-4 space-y-2 text-sm">
-              <div>
-                <dt className="font-bold text-gray-900">Certifications</dt>
-                <dd className="text-gray-600">{c.certifications.join(" · ")}</dd>
-              </div>
-              <div>
-                <dt className="font-bold text-gray-900">Specialisation</dt>
-                <dd className="text-gray-600">{c.specialisation}</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
+export { default as CoachGrid } from "./CoachGrid";
 
 /* ─── Client results ─────────────────────────────────────────────────────── */
 

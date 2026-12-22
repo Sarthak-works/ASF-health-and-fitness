@@ -36,24 +36,17 @@ export default function Transformations() {
   return (
     <section id="transformations" className="min-h-[100dvh] flex items-center bg-white overflow-hidden py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="section-label mb-4 block"
+        <span
+          className="reveal section-label mb-4 block"
         >
           TRANSFORMATIONS
-        </motion.span>
+        </span>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="headline-medium mb-6"
+        <h2
+          className="reveal headline-medium mb-6"
         >
           Real Results. Real People.
-        </motion.h2>
+        </h2>
 
         <TextGenerateEffect
           words="See how our clients committed to change and achieved incredible results. These stories showcase the power of dedication, personalised training, and continuous support."
@@ -64,12 +57,8 @@ export default function Transformations() {
           {transformations.map((item, i) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 + i * 0.1, duration: 0.6 }}
               whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
-              className="group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-purple/5 transition-all"
+              className="reveal group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-purple/5 transition-all"
             >
               <div className="flex bg-gray-50 aspect-video relative">
                 {/* Before Image */}

@@ -2,13 +2,20 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Blog, formatBlogDate, getPublishedBlogs } from "@/lib/blogs";
+import { useAfterLoad } from "@/lib/useAfterLoad";
+import type { Blog } from "@/lib/blogs";
+import { formatBlogDate } from "@/lib/utils";
 
 export default function Blogs({ limit = 3 }: { limit?: number }) {
   const [blogs, setBlogs] = useState<Blog[]>([]);
+  // Firebase (~240 KB) is downloaded after the page has loaded, not during it.
+  const ready = useAfterLoad();
   useEffect(() => {
-    getPublishedBlogs().then((b) => setBlogs(b.slice(0, limit)));
-  }, [limit]);
+    if (!ready) return;
+    import("@/lib/blogs").then(({ getPublishedBlogs }) =>
+      getPublishedBlogs().then((b) => setBlogs(b.slice(0, limit))),
+    );
+  }, [ready, limit]);
   // Keep the #blog anchor in the page while posts load so nav links can target it.
   if (!blogs.length) return <div id="blog" />;
 

@@ -1,8 +1,13 @@
 "use client";
 import { useEffect } from "react";
+import { useAfterLoad } from "@/lib/useAfterLoad";
 
 export default function GoogleReviews() {
+  // Fetch the Elfsight script after the page has loaded, not during it.
+  const ready = useAfterLoad();
+
   useEffect(() => {
+    if (!ready) return;
     const script = document.createElement("script");
     script.src = "https://static.elfsight.com/platform/platform.js";
     script.async = true;
@@ -11,7 +16,7 @@ export default function GoogleReviews() {
     return () => {
       document.body.removeChild(script);
     };
-  }, []);
+  }, [ready]);
 
   return (
     <section className="py-16 bg-white">

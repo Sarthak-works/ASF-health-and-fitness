@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
 const testimonials = [
@@ -168,35 +167,24 @@ export default function Testimonials() {
       className="relative min-h-[100dvh] flex items-center bg-white overflow-hidden py-16 md:py-20 px-4"
     >
       <div className="max-w-7xl mx-auto w-full z-10 text-center relative">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="section-label mb-4 md:mb-6 block transition-all"
+        <span
+          className="reveal section-label mb-4 md:mb-6 block transition-all"
         >
           TESTIMONIALS
-        </motion.span>
+        </span>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-3xl md:text-5xl lg:text-6xl font-bold text-dark mb-6 md:mb-8 leading-tight"
+        <h2
+          className="reveal text-3xl md:text-5xl lg:text-6xl font-bold text-dark mb-6 md:mb-8 leading-tight"
         >
           Hear Directly from Our Clients
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-gray-600 max-w-3xl mx-auto mb-12 md:mb-16 text-lg md:text-xl lg:text-2xl leading-relaxed"
+        <p
+          className="reveal text-gray-600 max-w-3xl mx-auto mb-12 md:mb-16 text-lg md:text-xl lg:text-2xl leading-relaxed"
         >
           Explore inspiring body transformation journeys from real clients who
           committed to change and achieved incredible results.
-        </motion.p>
+        </p>
 
         {/* Mobile: single column | Desktop: 3-column grid */}
         <div
@@ -215,13 +203,9 @@ export default function Testimonials() {
           "
         >
           {testimonials.map((item, i) => (
-            <motion.div
+            <div
               key={item.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 + (i % 3) * 0.1 }}
-              className="
+              className="reveal 
                 w-full
                 max-w-[240px]
                 mx-auto
@@ -234,7 +218,7 @@ export default function Testimonials() {
                 poster={item.poster}
                 priority={i < 3}
               />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

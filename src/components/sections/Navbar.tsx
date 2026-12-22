@@ -108,7 +108,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Nav */}
-            <div className="hidden xl:flex items-center space-x-6 2xl:space-x-8">
+            <div className="hidden xl:flex items-center space-x-4">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.name}

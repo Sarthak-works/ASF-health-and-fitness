@@ -198,7 +198,6 @@ export default function ResetChallenge() {
     hours: Math.floor(left / 36e5) % 24,
     mins: Math.floor(left / 6e4) % 60,
   };
-  const daysToClose = now === null ? null : Math.max(0, Math.ceil((ENROL_CLOSE - now) / 864e5));
   const enrolOpen = phase === "before" || phase === "enrol";
 
   /* ---- leaderboard ---- */
@@ -867,7 +866,7 @@ export default function ResetChallenge() {
       {enrolOpen && !submitted && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#2A1240] bg-[#160822]/95 py-3 pl-4 pr-[88px] backdrop-blur md:hidden">
           <a href="#register" className={`${btn} w-full bg-[#F1FF03] text-[#160822]`}>
-            Reserve my spot{daysToClose !== null ? ` · ${daysToClose} days left` : ""}
+            Reserve my spot
           </a>
         </div>
       )}

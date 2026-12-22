@@ -220,7 +220,7 @@ export default function ResetChallenge() {
   ];
   const prizeOf = (i: number) => (tab !== "overall" ? "" : ["110% back", "90% back", "70% back"][i] ?? "");
   const boardTitle = isSample
-    ? "Your name here"
+    ? "Who takes #1?"
     : phase === "ended"
       ? "Final standings"
       : week === 0

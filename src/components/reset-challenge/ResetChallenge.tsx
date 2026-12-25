@@ -82,7 +82,7 @@ const FAQS: [string, string][] = [
   ["What is the Mind Reset?", "A free 20-minute session with Sangeeta on building mental strength, emotional awareness and self-connection, because a reset is not only physical."],
   ["Will I train alone?", "No. You join a private ASF Reset community group with everyone in your cohort, train together in the weekly online group session, and get shout-outs on the leaderboard every week."],
   ["Is my weight shown publicly?", "No. The leaderboard shows only your nickname, coach, sessions, % lost and score. Never your actual weight."],
-  ["How does the 20% cashback work?", "Everyone outside the top 3 who completes the challenge gets a 20% cashback voucher. Use it on your next 4 weeks (AED 1,999 instead of AED 2,500), or redeem it on the 12-week program and get 2, 4 or 6 weeks free."],
+  ["How does the 20% cashback work?", "Everyone outside the top 3 who completes the challenge gets a 20% cashback voucher. Use it on your next 4 weeks (AED 1,999 instead of AED 2,500), or redeem it on the 12-week program and get 2 weeks free: pay for 12 weeks, train for 14."],
   ["When are winners announced?", "Winners, rankings and cashback are announced on 10 Feb."],
 ];
 
@@ -509,15 +509,15 @@ export default function ResetChallenge() {
               </div>
               <div className="flex flex-col gap-1.5 rounded-2xl border-[1.5px] border-[#F1FF03] bg-[#160822] p-[22px]">
                 <div className="text-[13px] font-bold tracking-[.1em] text-[#F1FF03]">GO ALL IN</div>
-                <div className="text-[22px] font-extrabold md:text-[26px]">12-week program + up to 6 weeks free*</div>
-                <div className="text-sm text-[#CFC4DC]">Redeem your cashback and get 2, 4 or even 6 weeks free*!</div>
+                <div className="text-[22px] font-extrabold md:text-[26px]">12-week program + 2 weeks free*</div>
+                <div className="text-sm text-[#CFC4DC]">Redeem your cashback on the 12-week program: pay for 12 weeks, train for 14.</div>
               </div>
             </div>
           </div>
           <p className="m-0 max-w-[900px] text-[13px] leading-[1.6] text-[#EDE6F5]">
             *Terms apply. Top 3 cashback needs 11 of 12 sessions and all three InBody scans. Everyone else who completes the challenge gets a 20%
-            cashback voucher, not redeemable for cash and valid until 17 Feb. It can be used on your next 4 weeks (AED 1,999) or on the 12-week
-            program. The number of free weeks (2, 4 or 6) is set by ASF and confirmed on results day.
+            cashback voucher, not redeemable for cash and valid until 17 Feb. It can be used on your next 4 weeks (AED 1,999), or redeemed on the
+            12-week program for 2 extra weeks free (14 weeks in total).
           </p>
         </div>
       </section>
